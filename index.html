@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Encryption Tool</title>
+    <script>
+        function encryptHTML(html) {
+            // Simple encryption by replacing characters (for demonstration)
+            return btoa(unescape(encodeURIComponent(html)));
+        }
+
+        function decryptHTML(encrypted) {
+            // Simple decryption by converting back from base64
+            return decodeURIComponent(escape(atob(encrypted)));
+        }
+
+        function executeEncryption() {
+            let htmlCode = document.getElementById('htmlCode').value;
+            let encryptedCode = encryptHTML(htmlCode);
+            document.getElementById('output').innerText = encryptedCode;
+            document.getElementById('outputHTML').innerText = '<script>' + 
+                'document.write(decodeURIComponent(escape(atob(`' + encryptedCode + '`)));' + 
+                '</' + 'script>';
+        }
+    </script>
+</head>
+<body>
+    <h1>HTML Encryption/Decryption Tool</h1>
+    <textarea id="htmlCode" rows="10" cols="50" placeholder="Enter your HTML code here..."></textarea><br>
+    <button onclick="executeEncryption()">Encrypt HTML</button>
+    <h2>Encrypted HTML:</h2>
+    <pre id="output"></pre>
+    <h2>Self-Executing Encrypted HTML:</h2>
+    <pre id="outputHTML"></pre>
+</body>
+</html>
